@@ -5,6 +5,7 @@ on:
       - published
 jobs:
   pypi-publish:
+    if: ${{ !contains(github.event.release.tag_name, 'paper') }}
     name: Build with Hatch and upload to PyPI
     runs-on: ubuntu-latest
     environment: release
